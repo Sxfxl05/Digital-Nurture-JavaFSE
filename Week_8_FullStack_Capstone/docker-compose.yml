@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  banking-api:
+    image: eclipse-temurin:21-jre-alpine
+    working_dir: /app
+    volumes:
+      - ./backend/target:/app
+    command: ["sh", "-c", "java -jar *.jar"]
+    ports:
+      - "8080:8080"
+
+  banking-ui:
+    image: nginx:alpine
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    ports:
+      - "3000:80"
+    depends_on:
+      - banking-api
